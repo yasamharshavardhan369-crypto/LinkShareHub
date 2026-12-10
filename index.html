@@ -4,7 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Link Sharing Hub</title>
+<meta name="theme-color" content="#172554">
+
+<title>10th Class Marks Entry Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -14,193 +20,514 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #141e30, #243b55);
+    font-family: 'Inter', sans-serif;
     min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #3949ab 0%, transparent 40%),
+        linear-gradient(135deg, #0f172a, #1e3a8a, #312e81);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 25px 15px;
+    color: #1e293b;
 }
 
+/* Main container */
 .container {
     width: 100%;
-    max-width: 430px;
-    background: white;
-    padding: 30px 22px;
-    border-radius: 22px;
+    max-width: 500px;
+    background: rgba(255,255,255,0.97);
+    padding: 35px 28px;
+    border-radius: 25px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.header {
     text-align: center;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #263cbb, #7c3aed);
+    color: white;
+    font-size: 35px;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(38,60,187,0.3);
 }
 
 h1 {
-    color: #222;
+    font-size: 25px;
+    font-weight: 800;
+    color: #172554;
+    line-height: 1.4;
     margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #777;
-    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
+/* Section heading */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 15px;
+    color: #334155;
+    font-weight: 700;
+}
+
+.badge {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+/* Links */
 .link-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
 }
 
 .link-card {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: #f3f5f9;
+    gap: 12px;
     padding: 15px;
-    border-radius: 12px;
-    transition: 0.3s;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 15px;
+    transition: all 0.3s ease;
 }
 
 .link-card:hover {
-    background: #e2e9ff;
+    background: #eef2ff;
+    border-color: #a5b4fc;
     transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(30,64,175,0.08);
 }
 
-.link-card a {
+.link-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e7ff;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.link-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.link-info a {
+    display: block;
     text-decoration: none;
     color: #263cbb;
-    font-weight: bold;
-    flex: 1;
-    text-align: left;
-    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.link-info small {
+    color: #94a3b8;
+    font-size: 11px;
 }
 
 .copy-btn {
     border: none;
     background: #263cbb;
     color: white;
-    padding: 9px 12px;
-    border-radius: 8px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
-    margin-left: 10px;
+    transition: 0.3s;
+    white-space: nowrap;
 }
 
 .copy-btn:hover {
     background: #17288c;
 }
 
+.copy-btn.copied {
+    background: #16a36a;
+}
+
+/* Share button */
 .share-btn {
     width: 100%;
-    margin-top: 22px;
-    padding: 14px;
+    margin-top: 25px;
+    padding: 16px;
     border: none;
-    border-radius: 10px;
-    background: #16a36a;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #16a36a, #059669);
     color: white;
-    font-size: 16px;
-    font-weight: bold;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 7px 18px rgba(22,163,106,0.22);
+    transition: 0.3s;
 }
 
 .share-btn:hover {
-    background: #108653;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(22,163,106,0.3);
 }
 
+/* Notification */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #172554;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 10;
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Footer */
 .footer {
-    margin-top: 20px;
-    color: #999;
-    font-size: 12px;
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: #64748b;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 15px 12px;
+    }
+
+    .container {
+        padding: 27px 18px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .logo {
+        width: 65px;
+        height: 65px;
+        font-size: 30px;
+    }
+
+    .link-card {
+        padding: 12px 10px;
+        gap: 9px;
+    }
+
+    .link-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 18px;
+    }
+
+    .link-info a {
+        font-size: 13px;
+    }
+
+    .copy-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 340px) {
+    .container {
+        padding: 22px 12px;
+    }
+
+    .copy-btn {
+        padding: 8px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="container">
 
-    <h1>🔗 10TH CLASS MARKS ENTERING LINKS</h1>
-    <h3 class="subtitle">Click any link to open it and enter the marks accordingly</h3>
+    <!-- Header -->
+    <header class="header">
 
-    <div class="link-list">
+        <div class="logo">📚</div>
 
-        <div class="link-card">
-            <a href="https://docs.google.com/spreadsheets/d/1SJetv-OHrEtFXbJ5A8gZBqYUgzkzXpJj/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
-               target="_blank" rel="noopener noreferrer">
-                🌐DPT  1 to 8
-            </a>
-            <button class="copy-btn"
-                onclick="copyLink('https://docs.google.com/spreadsheets/d/1SJetv-OHrEtFXbJ5A8gZBqYUgzkzXpJj/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
-                Copy
-            </button>
+        <h1>10TH CLASS<br>MARKS ENTRY PORTAL</h1>
+
+        <p class="subtitle">
+            Welcome to the Marks Entry Portal.<br>
+            Select your DPT link below to enter marks.
+        </p>
+
+    </header>
+
+    <!-- Link section -->
+    <section>
+
+        <div class="section-heading">
+            <h2>📋 Available DPT Links</h2>
+            <span class="badge">4 LINKS</span>
         </div>
 
-        <div class="link-card">
-            <a href="https://docs.google.com/spreadsheets/d/1Rlnfj3JTLySqXLtI1NeoaWc4vYIA0Y50/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
-               target="_blank" rel="noopener noreferrer">
-                📘 DPT 9
-            </a>
-            <button class="copy-btn"
-                onclick="copyLink('https://docs.google.com/spreadsheets/d/1Rlnfj3JTLySqXLtI1NeoaWc4vYIA0Y50/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
-                Copy
-            </button>
+        <div class="link-list">
+
+            <!-- DPT 1 to 8 -->
+            <div class="link-card">
+
+                <div class="link-icon">🌐</div>
+
+                <div class="link-info">
+                    <a href="https://docs.google.com/spreadsheets/d/1SJetv-OHrEtFXbJ5A8gZBqYUgzkzXpJj/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
+                       target="_blank" rel="noopener noreferrer">
+                        DPT 1 to 8
+                    </a>
+                    <small>Open marks entry spreadsheet</small>
+                </div>
+
+                <button class="copy-btn"
+                    onclick="copyLink(this, 'https://docs.google.com/spreadsheets/d/1SJetv-OHrEtFXbJ5A8gZBqYUgzkzXpJj/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
+                    Copy
+                </button>
+
+            </div>
+
+            <!-- DPT 9 -->
+            <div class="link-card">
+
+                <div class="link-icon">📘</div>
+
+                <div class="link-info">
+                    <a href="https://docs.google.com/spreadsheets/d/1Rlnfj3JTLySqXLtI1NeoaWc4vYIA0Y50/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
+                       target="_blank" rel="noopener noreferrer">
+                        DPT 9
+                    </a>
+                    <small>Open marks entry spreadsheet</small>
+                </div>
+
+                <button class="copy-btn"
+                    onclick="copyLink(this, 'https://docs.google.com/spreadsheets/d/1Rlnfj3JTLySqXLtI1NeoaWc4vYIA0Y50/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
+                    Copy
+                </button>
+
+            </div>
+
+            <!-- DPT 10 -->
+            <div class="link-card">
+
+                <div class="link-icon">📗</div>
+
+                <div class="link-info">
+                    <a href="https://docs.google.com/spreadsheets/d/1ikmWId0DDpWg_Ag-e6Ty5OJAj4-83fFI/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
+                       target="_blank" rel="noopener noreferrer">
+                        DPT 10
+                    </a>
+                    <small>Open marks entry spreadsheet</small>
+                </div>
+
+                <button class="copy-btn"
+                    onclick="copyLink(this, 'https://docs.google.com/spreadsheets/d/1ikmWId0DDpWg_Ag-e6Ty5OJAj4-83fFI/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
+                    Copy
+                </button>
+
+            </div>
+
+            <!-- DPT 11 -->
+            <div class="link-card">
+
+                <div class="link-icon">📙</div>
+
+                <div class="link-info">
+                    <a href="https://docs.google.com/spreadsheets/d/14nc8E6HaCtpCSWL7Qf3UZ-DgP3iaLOET/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
+                       target="_blank" rel="noopener noreferrer">
+                        DPT 11
+                    </a>
+                    <small>Open marks entry spreadsheet</small>
+                </div>
+
+                <button class="copy-btn"
+                    onclick="copyLink(this, 'https://docs.google.com/spreadsheets/d/14nc8E6HaCtpCSWL7Qf3UZ-DgP3iaLOET/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
+                    Copy
+                </button>
+
+            </div>
+
         </div>
 
-        <div class="link-card">
-            <a href="https://docs.google.com/spreadsheets/d/1ikmWId0DDpWg_Ag-e6Ty5OJAj4-83fFI/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
-               target="_blank" rel="noopener noreferrer">
-                📘 DPT 10
-            </a>
-            <button class="copy-btn"
-                onclick="copyLink('https://docs.google.com/spreadsheets/d/1ikmWId0DDpWg_Ag-e6Ty5OJAj4-83fFI/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
-                Copy
-            </button>
-        </div>
+    </section>
 
-        <div class="link-card">
-            <a href="https://docs.google.com/spreadsheets/d/14nc8E6HaCtpCSWL7Qf3UZ-DgP3iaLOET/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true"
-               target="_blank" rel="noopener noreferrer">
-                📘 DPT 11
-            </a>
-            <button class="copy-btn"
-                onclick="copyLink('https://docs.google.com/spreadsheets/d/14nc8E6HaCtpCSWL7Qf3UZ-DgP3iaLOET/edit?usp=drivesdk&ouid=103197030809137188606&rtpof=true&sd=true')">
-                Copy
-            </button>
-        </div>
-
-    </div>
-
+    <!-- Share button -->
     <button class="share-btn" onclick="sharePage()">
-        📤 Share This Page
+        📤 &nbsp; SHARE THIS PORTAL
     </button>
 
-    <div class="footer">
-        © 2026 Link Sharing Hub
-    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <strong>10TH CLASS MARKS ENTRY PORTAL</strong><br>
+        © 2026 All Rights Reserved
+        <br>
+        Designed for Easy & Quick Access
+    </footer>
 
-</div>
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-function copyLink(url) {
-    navigator.clipboard.writeText(url)
-        .then(() => alert("Link copied successfully!"))
-        .catch(() => alert("Unable to copy link."));
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
 }
 
+// Copy link function
+async function copyLink(button, url) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+        } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = url;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            const success = document.execCommand("copy");
+            textarea.remove();
+
+            if (!success) throw new Error("Copy failed");
+        }
+
+        const originalText = button.textContent;
+
+        button.textContent = "✓ Copied";
+        button.classList.add("copied");
+
+        showToast("✓ Link copied successfully!");
+
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove("copied");
+        }, 2000);
+
+    } catch (error) {
+        showToast("Unable to copy. Please copy manually.");
+    }
+}
+
+// Share page function
 async function sharePage() {
+
     const shareData = {
-        title: "Link Sharing Hub",
-        text: "Check out these useful links!",
+        title: "10th Class Marks Entry Portal",
+        text: "Access all 10th class DPT marks entry links here.",
         url: window.location.href
     };
 
     if (navigator.share) {
+
         try {
             await navigator.share(shareData);
         } catch (error) {
-            console.log("Sharing cancelled");
+            if (error.name !== "AbortError") {
+                showToast("Unable to share this page.");
+            }
         }
+
     } else {
-        copyLink(window.location.href);
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(window.location.href);
+            } else {
+                throw new Error("Clipboard unavailable");
+            }
+
+            showToast("✓ Portal link copied. Share it with others!");
+
+        } catch (error) {
+            showToast("Please copy the page URL from your browser.");
+        }
+
     }
 }
+
 </script>
 
 </body>
